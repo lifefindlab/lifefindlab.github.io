@@ -61,17 +61,4 @@ a:focus-visible{outline:3px solid #ffd54a;outline-offset:3px}
 <p class="q">다음 특가, 놓치면 아쉬울걸요?</p>
 <a class="f" href="https://www.instagram.com/lifefindlab/">팔로우하고 먼저 보기</a>
 <p class="p">가격과 재고는 바뀔 수 있어요.</p>
-</main><script>
-// 인스타그램·쓰레드 안의 브라우저에서는 쿠팡 화면이 막힐 수 있어, 바깥 브라우저로 여는 단추를 보여 준다.
-(function(){var u=navigator.userAgent||'';if(!/Instagram|Barcelona|FBAN|FBAV|KAKAOTALK|Line\//i.test(u))return;
-var h=location.href.replace(/^https?:\/\//,''),ios=/iPhone|iPad|iPod/i.test(u);
-var go=ios?'x-safari-https://'+h:'intent://'+h+'#Intent;scheme=https;package=com.android.chrome;end';
-var b=document.createElement('a');b.href=go;b.className='f';b.style.margin='0 0 18px';b.style.background='#E8261C';
-b.textContent=(ios?'사파리':'크롬')+'로 열기 (쿠팡 링크가 안 열릴 때)';
-var p=document.createElement('p');p.className='p';p.style.margin='0 0 22px';
-p.textContent='이 화면에서 쿠팡이 안 열리면 위 단추를 누르거나, 오른쪽 위 ⋯ 에서 "외부 브라우저에서 열기"를 눌러 주세요.';
-// 쿠팡 링크는 바깥 브라우저로 바로 연다. 이 화면은 그대로 남아서, 돌아오면 목록이 다시 보인다.
-[].forEach.call(document.querySelectorAll('a[href*="link.coupang.com"]'),function(a){var x=a.href.replace(/^https?:\/\//,'');
-a.href=ios?'x-safari-https://'+x:'intent://'+x+'#Intent;scheme=https;package=com.android.chrome;end';});
-var ul=document.querySelector('ul');ul.parentNode.insertBefore(b,ul);ul.parentNode.insertBefore(p,ul);})();
-</script></body></html>
+</main></body></html>
