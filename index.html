@@ -43,6 +43,7 @@ li a{display:flex;flex-direction:column;height:100%;padding:8px 8px 10px;border:
 .pic i{display:grid;place-items:center;height:100%;background:#fff6dc;font-style:normal;font-size:58px}
 .pic i svg{width:70px;height:70px}
 .no{color:#c2410c}
+.soon{margin:0 0 10px;padding:12px;border-radius:16px;background:#ffe89a;font-size:16px;text-align:center}.soon b{display:block;font-size:19px;font-weight:400}
 .nm{margin-top:8px;font-size:17px;line-height:1.25}
 .sh{margin-top:auto;padding-top:4px;font-size:14px;color:#6b5524}
 .x a{border-color:#b9b3a3;background:#f3efe2;color:#6f6a5c}.x .pic img,.x .pic i{filter:grayscale(1);opacity:.5}.x .no{color:inherit}
@@ -96,12 +97,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd54a;outline-offset:-1
 <a class="f" href="https://www.instagram.com/lifefindlab/">팔로우하고 먼저 보기</a>
 <p class="p">가격과 재고는 바뀔 수 있어요.</p>
 </main><script>
-// 가장 새 날짜 상품이 첫 칸, 그보다 오래된 것은 "지난 핫딜"로 저절로 옮겨진다. 이름(오늘/어제/그저께)은 한국 날짜로 정한다.
+// 첫 칸은 늘 "오늘 핫딜"이고 가장 새 날짜 상품이 들어간다. 오늘 올린 것이 없으면 안내 한 줄을 위에 붙인다. 더 오래된 것은 "지난 핫딜"로 간다.
 (function(){var D=document.querySelector('.days'),T=document.querySelector('.tabs'),A=D.children[0],P=A.cloneNode(false),L=document.createElement('ul'),cur=-1;
 var li=[].slice.call(A.querySelectorAll('li')),d=li.map(function(l){return l.dataset.d;}).sort().pop();
 li.forEach(function(l){if(l.dataset.d!==d)L.appendChild(l);});P.appendChild(L);P.setAttribute('aria-label','지난 핫딜');if(L.children.length)D.insertBefore(P,D.children[1]);
 var k=(Date.parse(new Date(Date.now()+324e5).toISOString().slice(0,10))-Date.parse(d))/864e5;
-A.setAttribute('aria-label',(['오늘','어제','그저께'][k]||(+d.slice(5,7)+'/'+(+d.slice(8))))+' 핫딜');
+A.setAttribute('aria-label','오늘 핫딜');
+if(k>0){var w=document.createElement('p');w.className='soon';w.innerHTML='<b>오늘 핫딜 고르는 중이에요 🔎</b>그동안 '+(['','어제','그저께'][k]||(+d.slice(5,7)+'/'+(+d.slice(8))))+' 핫딜 먼저 보세요!';A.insertBefore(w,A.firstChild);}
 var S=[].slice.call(D.children),B=S.map(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.getAttribute('aria-label');b.onclick=function(){D.scrollTo({left:x(i),behavior:'smooth'});};T.appendChild(b);return b;});
 function x(i){return S[i].offsetLeft-S[0].offsetLeft;}
 function size(){D.style.height=S[cur].offsetHeight+'px';}
