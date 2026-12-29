@@ -14,10 +14,7 @@
 :root{color-scheme:light;overflow-x:hidden}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:#fff6dc;color:#1e3b2a;font:18px/1.4 Jua,sans-serif;text-align:center;word-break:keep-all;overflow-x:clip;position:relative}
-body::before,body::after{content:"";position:absolute;z-index:-1;border-radius:50%}
-body::before{width:130px;height:130px;left:-52px;top:-60px;background:#ffd54a}
-body::after{width:104px;height:104px;right:-32px;top:-30px;background:#cfe8c8}
-body{isolation:isolate}
+body{background:radial-gradient(circle at 13px 5px,#ffd54a 64.5px,#0000 65px),radial-gradient(circle at calc(100% - 20px) 22px,#cfe8c8 51.5px,#0000 52px),#fff6dc}
 main{max-width:440px;margin:auto;padding:88px 16px 40px}
 h1{margin:0;font-size:56px;font-weight:400;line-height:1.05;color:#1e5b33}
 .t{margin:12px 0 0;font-size:23px;color:#6b5524}
@@ -27,57 +24,90 @@ h1{margin:0;font-size:56px;font-weight:400;line-height:1.05;color:#1e5b33}
 .s{display:flex;justify-content:center;gap:8px}
 .s a{display:grid;place-items:center;width:44px;height:44px;color:inherit}
 .s svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
-li a{position:relative;display:flex;align-items:center;gap:8px;padding:7px 14px;border:2px solid #1e5b33;border-radius:99px;background:#fff;color:inherit;text-decoration:none;font-size:18px;line-height:20px;text-align:left}
-li a::after{content:"";position:absolute;inset:-6px 0}
-.i{flex:none;width:21px;height:21px;margin-right:-2px}
-.no{flex:none;display:grid;place-items:center;min-width:26px;height:26px;border-radius:99px;background:#1e5b33;color:#fff;font-size:15px}
-li.x a{border-color:#b9b3a3;background:#f3efe2;color:#9a9484}li.x .no{background:#b9b3a3}
-li b{margin-left:auto;font-weight:400}
+main{padding-top:22px}
+.top{display:flex;align-items:center;gap:10px;text-align:left}
+.top .logo{width:62px;height:62px;margin:0;flex:none}
+.top h1{font-size:33px}.top .t{margin:3px 0 0;font-size:16px}
+.top .s{margin-left:auto;gap:0}
+.ad{margin:14px 0 0;font-size:13px}
+.tabs{position:relative;display:flex;gap:8px;margin:14px 0 10px;padding:3px}
+.tabs button{flex:1;height:44px;padding:0 6px;border:2px solid #1e5b33;border-radius:99px;background:#fff;color:#1e5b33;font:18px Jua,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#1e5b33;color:#fff}
+.days{position:relative;display:flex;align-items:flex-start;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .2s}
+.days::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:3px;text-align:left}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+li a{display:flex;flex-direction:column;height:100%;padding:8px 8px 10px;border:2px solid #1e5b33;border-radius:16px;background:#fff;color:inherit;text-decoration:none}
+.pic{position:relative;display:block;aspect-ratio:1;border-radius:10px;background:#fff;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:contain}
+.pic i{display:grid;place-items:center;height:100%;background:#fff6dc;font-style:normal;font-size:58px}
+.pic i svg{width:70px;height:70px}
+.no{color:#c2410c}
+.nm{margin-top:8px;font-size:17px;line-height:1.25}
+.sh{margin-top:auto;padding-top:4px;font-size:14px;color:#6b5524}
+.x a{border-color:#b9b3a3;background:#f3efe2;color:#6f6a5c}.x .pic img,.x .pic i{filter:grayscale(1);opacity:.5}.x .no{color:inherit}
+.pic em{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);padding:5px;background:#4a463cdd;color:#fff;font-style:normal;text-align:center;font-size:17px}
 li a:hover,li a:active{background:#eaf4e4}
-a:focus-visible{outline:3px solid #ffd54a;outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd54a;outline-offset:-1px}
 .q{margin:34px 0 10px;font-size:23px;color:#1e5b33}
 .f{display:block;padding:13px;border-radius:99px;background:#1e5b33;color:#fff;text-decoration:none;font-size:20px}
 .f:hover,.f:active{background:#174826}
 .p{margin:18px 0 0;font-size:14px;color:#6b5524}
 </style></head><body><main>
-<h1>생활발견소</h1>
-<p class="t">이 가격에 안 사면 손해</p>
-<p class="ad">[광고] 쿠팡 파트너스·카카오 선물하기 큐레이터·토스쇼핑 쉐어링크 활동의 일환으로,<br>주문 발생 시 일정액의 수수료를 제공받습니다.</p>
-<img class="logo" alt="생활발견소 로고" src="logo.jpg" width="88" height="88">
-<p class="n">LifeFind Lab</p>
-<div class="s">
+<div class="top"><img class="logo" alt="생활발견소 로고" src="logo.jpg" width="88" height="88"><div><h1>생활발견소</h1><p class="t">이 가격에 안 사면 손해</p></div><div class="s">
 <a href="https://www.instagram.com/lifefindlab/" aria-label="인스타그램"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg></a>
 <a href="https://www.threads.com/@lifefindlab" aria-label="쓰레드"><svg viewBox="0 0 24 24"><path d="M19 8.2C18 4.8 15.600 3 12 3 7 3 4.500 6.500 4.500 12S7 21 12 21c4 0 7-2 7-5 0-3.300-3.500-4.500-7-4.500-2.300 0-3.800.9-3.800 2.600 0 1.500 1.300 2.400 3 2.400 2.600 0 3.900-1.800 3.900-4.800C15.100 8.900 14 7.500 12 7.500c-1.300 0-2.300.5-2.900 1.500"/></svg></a>
-</div>
+</div></div>
+<p class="ad">[광고] 쿠팡 파트너스·카카오 선물하기 큐레이터·토스쇼핑 쉐어링크 활동의 일환으로, 주문 발생 시 일정액의 수수료를 제공받습니다.</p>
+<nav class="tabs" aria-label="핫딜 고르기"></nav>
+<div class="days">
+<section aria-label="핫딜">
 <ul>
-<li><a href="https://link.coupang.com/a/jQcIuFRZV6" rel="sponsored"><span class="no">22</span>🎧 보스 QC 울트라 헤드폰<b aria-hidden="true">→</b></a></li>
-<li><a href="https://toss.shopping/_m/PGRYM4jg" rel="sponsored"><span class="no">21</span>🍗 닭가슴살 5종 30개 (토스쇼핑)<b aria-hidden="true">→</b></a></li>
-<li><a href="https://link.coupang.com/a/jQbTF9eueO" rel="sponsored"><span class="no">20</span>🍲 오뚜기 육수링 사골 2봉<b aria-hidden="true">→</b></a></li>
-<li><a href="https://link.coupang.com/a/jQbIXYqvro" rel="sponsored"><span class="no">18</span>🌭 천하장사 소시지 990g 2개<b aria-hidden="true">→</b></a></li>
-<li><a href="https://link.coupang.com/a/jQbw5z2LcW" rel="sponsored"><span class="no">17</span>🧀 포카칩 황치즈 10개<b aria-hidden="true">→</b></a></li>
-<li><a href="https://toss.shopping/_m/ha644Jo" rel="sponsored"><span class="no">16</span>🍜 사발면 12개 (토스쇼핑)<b aria-hidden="true">→</b></a></li>
-<li><a href="https://toss.shopping/_m/TAuJGm7D" rel="sponsored"><span class="no">15</span>🍜 신라면 20개 (토스쇼핑)<b aria-hidden="true">→</b></a></li>
-<li><a href="https://toss.shopping/_m/954fmmmu" rel="sponsored"><span class="no">14</span>🍘 트러플 크래커 3봉 (토스쇼핑)<b aria-hidden="true">→</b></a></li>
-<li><a href="https://toss.shopping/_m/ZvwkcwTr" rel="sponsored"><span class="no">13</span>🥤 초록매실 제로 20병 (토스쇼핑)<b aria-hidden="true">→</b></a></li>
-<li><a href="https://toss.shopping/_m/p8VtQrmu" rel="sponsored"><span class="no">12</span>🧀 모짜렐라치즈 1kg (토스쇼핑)<b aria-hidden="true">→</b></a></li>
-<li><a href="https://gift-link.kakao.com/c/Co78FoBC" rel="sponsored"><span class="no">11</span>🔥 한일의료기 전기요 (카카오)<b aria-hidden="true">→</b></a></li>
-<li><a href="https://gift.kakao.com/product/14769595" rel="noopener"><span class="no">10</span>🍰 투썸 케이크 교환권 (카카오)<b aria-hidden="true">→</b></a></li>
-<li><a href="https://kko.to/Rlcq7j5Snp" rel="noopener"><span class="no">9</span>🍗 BHC 뿌링클 세트 (카카오)<b aria-hidden="true">→</b></a></li>
-<li><a href="https://link.coupang.com/a/jLTs7D03Y4" rel="sponsored"><span class="no">4</span>🔊 크리에이티브 페블 스피커<b aria-hidden="true">→</b></a></li>
-<li><a href="https://link.coupang.com/a/jLTuZRqF2G" rel="sponsored"><span class="no">3</span>🥤 스탠리 텀블러 591ml (포멜로)<b aria-hidden="true">→</b></a></li>
-<li><a href="https://link.coupang.com/a/jKeM2MajWC" rel="sponsored"><span class="no">1</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.500 4h21" stroke="#8a6a3c" stroke-width="2.400" stroke-linecap="round"/><path d="M5 5c0-2 1-3 2.500-3h9C18 2 19 3 19 5v14H5z" fill="#f7a3bb"/><path d="M5 5c0-1.200.8-1.600 2-1.600h10c1.200 0 2 .4 2 1.600v1H5z" fill="#fbc6d5"/><path d="M5 13.200h14M5 16h14" stroke="#fff" stroke-width="1.500"/><path d="M6 19v2.800M8.400 19v2.800M10.800 19v2.800M13.200 19v2.800M15.600 19v2.800M18 19v2.800" stroke="#e87f9d" stroke-width="1.300" stroke-linecap="round"/></svg>송월타월 수건 10장<b aria-hidden="true">→</b></a></li>
-<li class="x"><a href="https://link.coupang.com/a/jQbK2xrl2y" rel="sponsored"><span class="no">19</span>🥛 연세우유 900ml 2개 (품절)<b aria-hidden="true">→</b></a></li>
-<li class="x"><a href="https://link.coupang.com/a/jMZjMmcWJw" rel="sponsored"><span class="no">8</span>🥤 코카콜라 제로 제로 (할인종료)<b aria-hidden="true">→</b></a></li>
-<li class="x"><a href="https://link.coupang.com/a/jMOQO2sNHw" rel="sponsored"><span class="no">7</span>🍜 농심 너구리 15개 (할인종료)<b aria-hidden="true">→</b></a></li>
-<li class="x"><a href="https://link.coupang.com/a/jMOKB9FJLg" rel="sponsored"><span class="no">6</span>🍪 칙촉 오리지널 4상자 (할인종료)<b aria-hidden="true">→</b></a></li>
-<li class="x"><a href="https://link.coupang.com/a/jLTxtOglR6" rel="sponsored"><span class="no">5</span>📺 이노스 32인치 이동식 TV (품절)<b aria-hidden="true">→</b></a></li>
-<li class="x"><a href="https://link.coupang.com/a/jKftMT3RtI" rel="sponsored"><span class="no">2</span>☕ 네스프레소 버츄오 팝 (품절)<b aria-hidden="true">→</b></a></li>
+<li data-d="2026-12-28"><a href="https://link.coupang.com/a/jQcIuFRZV6" rel="sponsored"><span class="pic"><img src="p/22.jpg" alt="" loading="lazy"></span><span class="nm"><span class="no">22번</span> 보스 QC 울트라 헤드폰</span><span class="sh">쿠팡</span></a></li>
+<li data-d="2026-12-28"><a href="https://toss.shopping/_m/PGRYM4jg" rel="sponsored"><span class="pic"><img src="p/21.jpg" alt="" loading="lazy"></span><span class="nm"><span class="no">21번</span> 닭가슴살 5종 30개</span><span class="sh">토스쇼핑</span></a></li>
+<li data-d="2026-12-28"><a href="https://link.coupang.com/a/jQbTF9eueO" rel="sponsored"><span class="pic"><img src="p/20.jpg" alt="" loading="lazy"></span><span class="nm"><span class="no">20번</span> 오뚜기 육수링 사골 2봉</span><span class="sh">쿠팡</span></a></li>
+<li data-d="2026-12-28"><a href="https://link.coupang.com/a/jQbIXYqvro" rel="sponsored"><span class="pic"><img src="p/18.jpg" alt="" loading="lazy"></span><span class="nm"><span class="no">18번</span> 천하장사 소시지 990g 2개</span><span class="sh">쿠팡</span></a></li>
+<li data-d="2026-12-28"><a href="https://link.coupang.com/a/jQbw5z2LcW" rel="sponsored"><span class="pic"><img src="p/17.jpg" alt="" loading="lazy"></span><span class="nm"><span class="no">17번</span> 포카칩 황치즈 10개</span><span class="sh">쿠팡</span></a></li>
+<li data-d="2026-12-27"><a href="https://toss.shopping/_m/ha644Jo" rel="sponsored"><span class="pic"><img src="p/16.jpg" alt="" loading="lazy"></span><span class="nm"><span class="no">16번</span> 사발면 12개</span><span class="sh">토스쇼핑</span></a></li>
+<li data-d="2026-12-27"><a href="https://toss.shopping/_m/TAuJGm7D" rel="sponsored"><span class="pic"><img src="p/15.jpg" alt="" loading="lazy"></span><span class="nm"><span class="no">15번</span> 신라면 20개</span><span class="sh">토스쇼핑</span></a></li>
+<li data-d="2026-12-27"><a href="https://toss.shopping/_m/954fmmmu" rel="sponsored"><span class="pic"><img src="p/14.jpg" alt="" loading="lazy"></span><span class="nm"><span class="no">14번</span> 트러플 크래커 3봉</span><span class="sh">토스쇼핑</span></a></li>
+<li data-d="2026-12-27"><a href="https://toss.shopping/_m/ZvwkcwTr" rel="sponsored"><span class="pic"><img src="p/13.jpg" alt="" loading="lazy"></span><span class="nm"><span class="no">13번</span> 초록매실 제로 20병</span><span class="sh">토스쇼핑</span></a></li>
+<li data-d="2026-12-27"><a href="https://toss.shopping/_m/p8VtQrmu" rel="sponsored"><span class="pic"><img src="p/12.jpg" alt="" loading="lazy"></span><span class="nm"><span class="no">12번</span> 모짜렐라치즈 1kg</span><span class="sh">토스쇼핑</span></a></li>
+<li data-d="2026-12-27"><a href="https://gift-link.kakao.com/c/Co78FoBC" rel="sponsored"><span class="pic"><img src="p/11.jpg" alt="" loading="lazy"></span><span class="nm"><span class="no">11번</span> 한일의료기 전기요</span><span class="sh">카카오</span></a></li>
+<li data-d="2026-12-26"><a href="https://gift.kakao.com/product/14769595" rel="noopener"><span class="pic"><img src="p/10.jpg" alt="" loading="lazy"></span><span class="nm"><span class="no">10번</span> 투썸 케이크 교환권</span><span class="sh">카카오</span></a></li>
+<li data-d="2026-12-26"><a href="https://kko.to/Rlcq7j5Snp" rel="noopener"><span class="pic"><img src="p/9.jpg" alt="" loading="lazy"></span><span class="nm"><span class="no">9번</span> BHC 뿌링클 세트</span><span class="sh">카카오</span></a></li>
+<li data-d="2026-12-25"><a href="https://link.coupang.com/a/jLTs7D03Y4" rel="sponsored"><span class="pic"><i>🔊</i></span><span class="nm"><span class="no">4번</span> 크리에이티브 페블 스피커</span><span class="sh">쿠팡</span></a></li>
+<li data-d="2026-12-25"><a href="https://link.coupang.com/a/jLTuZRqF2G" rel="sponsored"><span class="pic"><i>🥤</i></span><span class="nm"><span class="no">3번</span> 스탠리 텀블러 591ml (포멜로)</span><span class="sh">쿠팡</span></a></li>
+<li data-d="2026-12-24"><a href="https://link.coupang.com/a/jKeM2MajWC" rel="sponsored"><span class="pic"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.500 4h21" stroke="#8a6a3c" stroke-width="2.400" stroke-linecap="round"/><path d="M5 5c0-2 1-3 2.500-3h9C18 2 19 3 19 5v14H5z" fill="#f7a3bb"/><path d="M5 5c0-1.200.8-1.600 2-1.600h10c1.200 0 2 .4 2 1.600v1H5z" fill="#fbc6d5"/><path d="M5 13.200h14M5 16h14" stroke="#fff" stroke-width="1.500"/><path d="M6 19v2.800M8.400 19v2.800M10.800 19v2.800M13.200 19v2.800M15.600 19v2.800M18 19v2.800" stroke="#e87f9d" stroke-width="1.300" stroke-linecap="round"/></svg></i></span><span class="nm"><span class="no">1번</span> 송월타월 수건 10장</span><span class="sh">쿠팡</span></a></li>
 </ul>
+</section>
+<section aria-label="끝난 핫딜">
+<ul>
+<li class="x"><a href="https://link.coupang.com/a/jQbK2xrl2y" rel="sponsored"><span class="pic"><img src="p/19.jpg" alt="" loading="lazy"><em>품절</em></span><span class="nm"><span class="no">19번</span> 연세우유 900ml 2개</span><span class="sh">쿠팡</span></a></li>
+<li class="x"><a href="https://link.coupang.com/a/jMZjMmcWJw" rel="sponsored"><span class="pic"><i>🥤</i><em>할인종료</em></span><span class="nm"><span class="no">8번</span> 코카콜라 제로 제로</span><span class="sh">쿠팡</span></a></li>
+<li class="x"><a href="https://link.coupang.com/a/jMOQO2sNHw" rel="sponsored"><span class="pic"><i>🍜</i><em>할인종료</em></span><span class="nm"><span class="no">7번</span> 농심 너구리 15개</span><span class="sh">쿠팡</span></a></li>
+<li class="x"><a href="https://link.coupang.com/a/jMOKB9FJLg" rel="sponsored"><span class="pic"><i>🍪</i><em>할인종료</em></span><span class="nm"><span class="no">6번</span> 칙촉 오리지널 4상자</span><span class="sh">쿠팡</span></a></li>
+<li class="x"><a href="https://link.coupang.com/a/jLTxtOglR6" rel="sponsored"><span class="pic"><i>📺</i><em>품절</em></span><span class="nm"><span class="no">5번</span> 이노스 32인치 이동식 TV</span><span class="sh">쿠팡</span></a></li>
+<li class="x"><a href="https://link.coupang.com/a/jKftMT3RtI" rel="sponsored"><span class="pic"><i>☕</i><em>품절</em></span><span class="nm"><span class="no">2번</span> 네스프레소 버츄오 팝</span><span class="sh">쿠팡</span></a></li>
+</ul>
+</section>
+</div>
 <p class="q">다음 특가, 놓치면 아쉬울걸요?</p>
 <a class="f" href="https://www.instagram.com/lifefindlab/">팔로우하고 먼저 보기</a>
 <p class="p">가격과 재고는 바뀔 수 있어요.</p>
 </main><script>
+// 가장 새 날짜 상품이 첫 칸, 그보다 오래된 것은 "지난 핫딜"로 저절로 옮겨진다. 이름(오늘/어제/그저께)은 한국 날짜로 정한다.
+(function(){var D=document.querySelector('.days'),T=document.querySelector('.tabs'),A=D.children[0],P=A.cloneNode(false),L=document.createElement('ul'),cur=-1;
+var li=[].slice.call(A.querySelectorAll('li')),d=li.map(function(l){return l.dataset.d;}).sort().pop();
+li.forEach(function(l){if(l.dataset.d!==d)L.appendChild(l);});P.appendChild(L);P.setAttribute('aria-label','지난 핫딜');if(L.children.length)D.insertBefore(P,D.children[1]);
+var k=(Date.parse(new Date(Date.now()+324e5).toISOString().slice(0,10))-Date.parse(d))/864e5;
+A.setAttribute('aria-label',(['오늘','어제','그저께'][k]||(+d.slice(5,7)+'/'+(+d.slice(8))))+' 핫딜');
+var S=[].slice.call(D.children),B=S.map(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.getAttribute('aria-label');b.onclick=function(){D.scrollTo({left:x(i),behavior:'smooth'});};T.appendChild(b);return b;});
+function x(i){return S[i].offsetLeft-S[0].offsetLeft;}
+function size(){D.style.height=S[cur].offsetHeight+'px';}
+function mark(i){if(i===cur)return;cur=i;B.forEach(function(b,j){b.setAttribute('aria-pressed',j===i);});size();}
+D.addEventListener('scroll',function(){var b=0;S.forEach(function(s,i){if(Math.abs(x(i)-D.scrollLeft)<Math.abs(x(b)-D.scrollLeft))b=i;});mark(b);},{passive:true});
+window.addEventListener('resize',function(){D.scrollLeft=x(cur);size();});if(document.fonts)document.fonts.ready.then(size);mark(0);})();
 // 인스타그램·쓰레드 안에서 쿠팡 링크를 누르면, 이 화면은 그대로 두고 보이지 않는 틀에서 쿠팡을 연다.
 // 쿠팡 앱이 뜨면 돌아왔을 때 이 목록이 그대로 보인다. 1.5초 안에 앱이 안 뜨면 예전처럼 바로 이동한다.
 (function(){var u=navigator.userAgent||'';if(!/Instagram|Barcelona|FBAN|FBAV/i.test(u))return;
