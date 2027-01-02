@@ -57,8 +57,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd54a;outline-offset:-1
 .f{display:block;padding:13px;border-radius:99px;background:#1e5b33;color:#fff;text-decoration:none;font-size:20px}
 .f:hover,.f:active{background:#174826}
 .hm{display:block;width:100%;margin-top:10px;padding:11px;border:2px solid #1e5b33;border-radius:99px;background:#fff;color:#1e5b33;font:19px Jua,sans-serif;cursor:pointer}
-.hw{margin:10px 0 0;padding:14px 16px;border-radius:16px;background:#ffe89a;font-size:17px;line-height:1.55;text-align:left}
-.hm[hidden],.hw[hidden]{display:none}
+.hm[hidden]{display:none}
 .p{margin:18px 0 0;font-size:14px;color:#6b5524}
 </style></head><body><main>
 <div class="top"><img class="logo" alt="생활발견소 로고" src="logo.jpg" width="88" height="88"><div><h1>생활발견소</h1><p class="t">이 가격에 안 사면 손해</p></div><div class="s">
@@ -115,8 +114,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd54a;outline-offset:-1
 </div>
 <p class="q">다음 특가, 놓치면 아쉬울걸요?</p>
 <a class="f" href="https://www.instagram.com/lifefindlab/">팔로우하고 먼저 보기</a>
-<button class="hm" type="button" aria-expanded="false" aria-controls="hw">📱 바탕화면에 바로가기 만들기</button>
-<div class="hw" id="hw" role="status" hidden></div>
+<button class="hm" type="button" hidden>📱 바탕화면에 바로가기 만들기</button>
 <p class="p">가격과 재고는 바뀔 수 있어요.</p>
 </main><script>
 // 첫 칸은 늘 "오늘 핫딜"이고 가장 새 날짜 상품이 들어간다. 오늘 올린 것이 없으면 안내 한 줄을 위에 붙인다. 더 오래된 것은 "지난 핫딜"로 간다.
@@ -141,16 +139,9 @@ function hid(){if(document.hidden)left=true;}
 document.addEventListener('visibilitychange',hid);window.addEventListener('pagehide',function(){left=true;});
 f.style.cssText='position:absolute;width:1px;height:1px;border:0;opacity:0';f.src=href;document.body.appendChild(f);
 setTimeout(function(){document.removeEventListener('visibilitychange',hid);if(!left&&!document.hidden)location.href=href;},1500);});});})();
-// 바탕화면 바로가기. 안드로이드 크롬은 설치 창을 띄우고, 그 밖에는 폰에 맞는 방법을 적어 준다.
-(function(){var b=document.querySelector('.hm'),w=document.getElementById('hw'),u=navigator.userAgent||'',ask=null;
-if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: minimal-ui)').matches){b.hidden=true;return;}
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;});
-window.addEventListener('appinstalled',function(){b.hidden=true;w.hidden=true;});
-var ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),app=/Instagram|Barcelona|FBAN|FBAV|KAKAOTALK|NAVER\(/i.test(u);
-b.onclick=function(){if(ask){var a=ask;ask=null;a.prompt();return;}
-var t=app?'1. 화면 위나 아래의 <b>⋯</b> 메뉴를 누르세요.<br>2. <b>'+(ios?'Safari로 열기(외부 브라우저로 열기)':'다른 브라우저로 열기')+'</b>를 누르세요.<br>3. 열린 화면에서 이 버튼을 다시 누르세요.'
-:ios?'1. Safari의 <b>공유 버튼(□↑)</b>을 누르세요. 안 보이면 <b>⋯</b> 안에 있어요.<br>2. <b>홈 화면에 추가</b>를 누르세요.<br>3. <b>추가</b>를 누르면 끝이에요.'
-:/Android/.test(u)?'1. 브라우저의 <b>메뉴(⋮ 또는 ≡)</b>를 누르세요.<br>2. <b>홈 화면에 추가</b>를 누르세요.'
-:'폰에서 <b>lifefindlab.github.io</b>를 열고 이 버튼을 누르세요.';
-w.innerHTML=t;w.hidden=!w.hidden;b.setAttribute('aria-expanded',String(!w.hidden));if(!w.hidden)w.scrollIntoView({block:'nearest',behavior:'smooth'});};})();
+// 바탕화면 바로가기. 한 번 눌러 바로 깔 수 있는 브라우저(안드로이드 크롬 등)에서만 버튼을 보인다. 아이폰은 막혀 있어 숨긴다.
+(function(){var b=document.querySelector('.hm'),ask=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;b.hidden=false;});
+window.addEventListener('appinstalled',function(){b.hidden=true;});
+b.onclick=function(){if(!ask)return;ask.prompt();ask=null;b.hidden=true;};})();
 </script></body></html>
